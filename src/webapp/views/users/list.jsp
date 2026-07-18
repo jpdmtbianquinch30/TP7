@@ -1,0 +1,70 @@
+<%@ page isELIgnored="false" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Users</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+</head>
+<body style="background:#0d0d0d; margin:0; font-family:'Segoe UI',sans-serif;">
+
+<%@ include file="../navbar.jsp" %>
+
+<div style="max-width:1000px; margin:40px auto; padding:0 24px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+        <div>
+            <h2 style="color:#fff; margin:0; font-size:1.8rem; font-weight:800;">Users</h2>
+            <p style="color:#555; margin:4px 0 0;">Liste des utilisateurs</p>
+        </div>
+        <a href="${pageContext.request.contextPath}/users/new"
+           style="background:#e63946; color:#fff; text-decoration:none; padding:10px 22px; border-radius:8px; font-weight:700;">
+            <i class="bi bi-plus-lg"></i> Nouveau
+        </a>
+    </div>
+
+    <div style="background:#111; border:1px solid #1a1a1a; border-radius:12px; overflow:hidden;">
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+            <tr style="background:#e63946;">
+                <th style="padding:14px 20px; color:#fff; text-align:left; font-weight:700;">#</th>
+                <th style="padding:14px 20px; color:#fff; text-align:left; font-weight:700;">Email</th>
+                <th style="padding:14px 20px; color:#fff; text-align:left; font-weight:700;">Password</th>
+                <th style="padding:14px 20px; color:#fff; text-align:center; font-weight:700;">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <c:forEach var="u" items="${users}">
+                <tr style="border-bottom:1px solid #1a1a1a;"
+                    onmouseover="this.style.background='#161616';"
+                    onmouseout="this.style.background='transparent';">
+                    <td style="padding:14px 20px; color:#666;">${u.id}</td>
+                    <td style="padding:14px 20px; color:#fff;">${u.email}</td>
+                    <td style="padding:14px 20px; color:#555;">••••••••</td>
+                    <td style="padding:14px 20px; text-align:center;">
+                        <a href="${pageContext.request.contextPath}/users/edit?id=${u.id}"
+                           style="background:#1a1a1a; color:#e63946; text-decoration:none; padding:6px 14px; border-radius:6px; border:1px solid #e63946; font-size:0.85rem; margin-right:6px;">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="${pageContext.request.contextPath}/users/delete?id=${u.id}"
+                           style="background:#e63946; color:#fff; text-decoration:none; padding:6px 14px; border-radius:6px; font-size:0.85rem;"
+                           onclick="return confirm('Supprimer ?')">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            </c:forEach>
+            <c:if test="${empty users}">
+                <tr>
+                    <td colspan="4" style="padding:40px; text-align:center; color:#333;">
+                        <i class="bi bi-inbox" style="font-size:2rem; display:block; margin-bottom:8px;"></i>
+                        Aucun user trouve.
+                    </td>
+                </tr>
+            </c:if>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
